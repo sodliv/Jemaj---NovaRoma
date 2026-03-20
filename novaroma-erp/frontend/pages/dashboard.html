@@ -1,0 +1,172 @@
+<div id="dashboard-page">
+  <!-- KPI Cards -->
+  <div class="kpi-grid" id="kpi-dashboard">
+    <div class="kpi-card">
+      <div class="kpi-label">Faturamento do Mês</div>
+      <div class="kpi-value" id="kpi-fat-mes">—</div>
+      <div class="kpi-sub">Vendas liberadas</div>
+    </div>
+    <div class="kpi-card warning">
+      <div class="kpi-label">Contas a Vencer (7 dias)</div>
+      <div class="kpi-value" id="kpi-contas-vencer">—</div>
+      <div class="kpi-sub" id="kpi-valor-vencer">—</div>
+    </div>
+    <div class="kpi-card success">
+      <div class="kpi-label">Saldo em Caixa</div>
+      <div class="kpi-value" id="kpi-saldo">—</div>
+      <div class="kpi-sub">Total em bancos</div>
+    </div>
+    <div class="kpi-card danger">
+      <div class="kpi-label">Despesas do Mês</div>
+      <div class="kpi-value" id="kpi-despesas-mes">—</div>
+      <div class="kpi-sub">Saídas do mês atual</div>
+    </div>
+  </div>
+
+  <!-- Gráfico de vendas -->
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-header">
+      <h3>📊 Fluxo de Caixa — Últimos 30 dias</h3>
+    </div>
+    <div id="grafico-container" style="padding:16px">
+      <div class="loader"><div class="spinner"></div></div>
+    </div>
+  </div>
+
+  <!-- Tabelas lado a lado -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <!-- Últimas Vendas -->
+    <div class="card">
+      <div class="card-header">
+        <h3>🛒 Últimas Vendas</h3>
+        <button class="btn btn-sm btn-primary" onclick="loadPage('vendas')">Ver todas</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Nº</th>
+              <th>Data</th>
+              <th>Valor</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="ultimas-vendas-tbody">
+            <tr><td colspan="4" class="table-empty">Carregando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Contas a Vencer -->
+    <div class="card">
+      <div class="card-header">
+        <h3>⚠️ Contas a Vencer</h3>
+        <button class="btn btn-sm btn-warning" onclick="loadPage('financeiro')">Ver todas</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Fornecedor</th>
+              <th>Vencimento</th>
+              <th>Valor</th>
+            </tr>
+          </thead>
+          <tbody id="contas-vencer-tbody">
+            <tr><td colspan="3" class="table-empty">Carregando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(async function initDashboard() {
+  try {
+    // Carrega indicadores do dashboard
+    const dados = await apiCall('GET', '/relatorios/dashboard');
+    document.getElementById('kpi-fat-mes').textContent = formatCurrency(dados.faturamento_mes);
+    document.getElementById('kpi-contas-vencer').textContent = dados.contas_vencer_qtd + ' conta(s)';
+    document.getElementById('kpi-valor-vencer').textContent = formatCurrency(dados.contas_vencer_valor);
+    document.getElementById('kpi-saldo').textContent = formatCurrency(dados.saldo_total);
+    document.getElementById('kpi-despesas-mes').textContent = formatCurrency(dados.despesas_mes);
+
+    // Últimas vendas
+    const tbody = document.getElementById('ultimas-vendas-tbody');
+    if (dados.ultimas_vendas?.length) {
+      tbody.innerHTML = dados.ultimas_vendas.map(v => `
+        <tr>
+          <td>${v.numero}</td>
+          <td>${formatDate(v.data)}</td>
+          <td>${formatCurrency(v.valor_total)}</td>
+          <td><span class="badge badge-${v.status?.toLowerCase()}">${v.status}</span></td>
+        </tr>
+      `).join('');
+    } else {
+      tbody.innerHTML = '<tr><td colspan="4" class="table-empty">Nenhuma venda ainda.</td></tr>';
+    }
+  } catch (e) {
+    console.error('Erro ao carregar dashboard:', e);
+  }
+
+  // Carrega fluxo de caixa para gráfico
+  try {
+    const hoje = new Date();
+    const inicio = new Date(hoje.getFullYear(), hoje.getMonth(), 1).toISOString().slice(0,10);
+    const fim = hoje.toISOString().slice(0,10);
+    const fluxo = await apiCall('GET', `/financeiro/fluxo-caixa?data_inicio=${inicio}T00:00:00&data_fim=${fim}T23:59:59`);
+    renderGrafico(fluxo);
+
+    // Contas a vencer
+    const contas = await apiCall('GET', '/financeiro/contas-pagar?status=ABERTO&limit=5');
+    const hoje2 = new Date();
+    const limite = new Date(hoje2.getTime() + 7 * 24 * 60 * 60 * 1000);
+    const proximas = contas.filter(c => new Date(c.data_vencimento) <= limite);
+    const tbodyContas = document.getElementById('contas-vencer-tbody');
+    if (proximas.length) {
+      tbodyContas.innerHTML = proximas.map(c => `
+        <tr>
+          <td>${escapeHtml(c.fornecedor)}</td>
+          <td>${formatDate(c.data_vencimento)}</td>
+          <td>${formatCurrency(c.valor)}</td>
+        </tr>
+      `).join('');
+    } else {
+      tbodyContas.innerHTML = '<tr><td colspan="3" class="table-empty">Nenhuma conta próxima.</td></tr>';
+    }
+  } catch (e) { /* */ }
+})();
+
+function renderGrafico(fluxo) {
+  const container = document.getElementById('grafico-container');
+  if (!fluxo.length) {
+    container.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:20px">Sem dados de lançamentos no período.</p>';
+    return;
+  }
+
+  const max = Math.max(...fluxo.map(d => Math.max(d.entradas, d.saidas)), 1);
+  const barras = fluxo.map(d => {
+    const hE = Math.round((d.entradas / max) * 100);
+    const hS = Math.round((d.saidas / max) * 100);
+    return `
+      <div style="display:flex;flex-direction:column;align-items:center;flex:1;min-width:12px">
+        <div style="display:flex;gap:2px;align-items:flex-end;height:100px">
+          <div style="width:8px;height:${hE}px;background:var(--success);border-radius:2px 2px 0 0" title="Entrada: ${formatCurrency(d.entradas)}"></div>
+          <div style="width:8px;height:${hS}px;background:var(--danger);border-radius:2px 2px 0 0" title="Saída: ${formatCurrency(d.saidas)}"></div>
+        </div>
+        <div style="font-size:9px;color:var(--text-muted);margin-top:2px">${d.data.slice(8,10)}/${d.data.slice(5,7)}</div>
+      </div>
+    `;
+  }).join('');
+
+  container.innerHTML = `
+    <div style="display:flex;gap:16px;margin-bottom:10px;font-size:12px">
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;background:var(--success);border-radius:2px;display:inline-block"></span>Entradas</span>
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;background:var(--danger);border-radius:2px;display:inline-block"></span>Saídas</span>
+    </div>
+    <div style="display:flex;align-items:flex-end;gap:2px;overflow-x:auto;padding-bottom:4px">${barras}</div>
+  `;
+}
+</script>

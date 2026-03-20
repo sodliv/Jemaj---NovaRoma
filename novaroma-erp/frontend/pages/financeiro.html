@@ -1,0 +1,238 @@
+<div id="financeiro-page">
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-contas-pagar">💸 Contas a Pagar</button>
+    <button class="tab-btn" data-tab="tab-contas-receber">💰 Contas a Receber</button>
+    <button class="tab-btn" data-tab="tab-fluxo">📊 Fluxo de Caixa</button>
+    <button class="tab-btn" data-tab="tab-bancos">🏦 Bancos</button>
+    <button class="tab-btn" data-tab="tab-formas-pag">💳 Formas de Pagamento</button>
+  </div>
+
+  <!-- Tab: Contas a Pagar -->
+  <div class="tab-pane active" id="tab-contas-pagar">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <button class="btn btn-primary" id="btn-nova-cp">➕ Nova Conta a Pagar</button>
+        <select class="form-control" id="select-status-cp" style="width:auto">
+          <option value="">Todos</option>
+          <option value="ABERTO">Aberto</option>
+          <option value="PAGO">Pago</option>
+          <option value="VENCIDO">Vencido</option>
+          <option value="CANCELADO">Cancelado</option>
+        </select>
+      </div>
+    </div>
+    <div class="card">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Fornecedor</th>
+              <th>Descrição</th>
+              <th>Vencimento</th>
+              <th>Valor</th>
+              <th>Status</th>
+              <th>Dt. Pagamento</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="contas-pagar-tbody">
+            <tr><td colspan="7" class="table-empty"><div class="loader"><div class="spinner"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab: Contas a Receber -->
+  <div class="tab-pane" id="tab-contas-receber">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <button class="btn btn-primary" id="btn-nova-cr">➕ Nova Conta a Receber</button>
+        <select class="form-control" id="select-status-cr" style="width:auto">
+          <option value="">Todos</option>
+          <option value="ABERTO">Aberto</option>
+          <option value="PAGO">Recebido</option>
+          <option value="CANCELADO">Cancelado</option>
+        </select>
+      </div>
+    </div>
+    <div class="card">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Venda Nº</th>
+              <th>Vencimento</th>
+              <th>Valor</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="contas-receber-tbody">
+            <tr><td colspan="6" class="table-empty"><div class="loader"><div class="spinner"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab: Fluxo de Caixa -->
+  <div class="tab-pane" id="tab-fluxo">
+    <div class="toolbar" style="margin-bottom:16px">
+      <div class="toolbar-left">
+        <label style="font-size:13px">Data início:</label>
+        <input type="date" id="fluxo-data-inicio" class="form-control" style="width:160px">
+        <label style="font-size:13px">Data fim:</label>
+        <input type="date" id="fluxo-data-fim" class="form-control" style="width:160px">
+        <button class="btn btn-primary" id="btn-filtrar-fluxo">🔍 Filtrar</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th style="color:#4caf50">Entradas</th>
+              <th style="color:#f44336">Saídas</th>
+              <th>Saldo do Dia</th>
+            </tr>
+          </thead>
+          <tbody id="fluxo-tbody">
+            <tr><td colspan="4" class="table-empty">Selecione um período e clique em Filtrar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab: Bancos -->
+  <div class="tab-pane" id="tab-bancos">
+    <div class="card">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nome</th>
+              <th>Agência / Conta</th>
+              <th>Tipo</th>
+              <th>Saldo Atual</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="bancos-tbody">
+            <tr><td colspan="6" class="table-empty"><div class="loader"><div class="spinner"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab: Formas de Pagamento -->
+  <div class="tab-pane" id="tab-formas-pag">
+    <div class="card">
+      <div class="card-header">
+        <h3>💳 Formas de Pagamento</h3>
+        <small style="color:var(--text-muted)">Campos como no SIC7: Bloqueado, Baixa Direto, Valor Mínimo</small>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Forma Pagamento</th>
+              <th>Tipo</th>
+              <th>Prazo</th>
+              <th>Valor Mínimo</th>
+              <th>Baixa Direto</th>
+              <th>Bloqueado</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="formas-pagamento-tbody">
+            <tr><td colspan="8" class="table-empty"><div class="loader"><div class="spinner"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Nova Conta a Pagar -->
+<div class="modal-overlay" id="modal-conta-pagar">
+  <div class="modal">
+    <div class="modal-header">
+      <h4>Nova Conta a Pagar</h4>
+      <button class="modal-close" onclick="document.getElementById('modal-conta-pagar').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="form-conta-pagar">
+        <div class="form-group">
+          <label class="form-label">Fornecedor *</label>
+          <input name="fornecedor" class="form-control" required placeholder="Nome do fornecedor">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Descrição</label>
+          <input name="descricao" class="form-control" placeholder="Descrição da conta">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Valor * (R$)</label>
+            <input name="valor" type="number" step="0.01" min="0.01" class="form-control" required placeholder="0,00">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Vencimento (dd/mm/aaaa) *</label>
+            <input name="data_vencimento" type="date" class="form-control" required>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="document.getElementById('modal-conta-pagar').classList.remove('open')">Cancelar</button>
+      <button class="btn btn-primary" onclick="document.getElementById('form-conta-pagar').requestSubmit()">💾 Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Nova Conta a Receber -->
+<div class="modal-overlay" id="modal-conta-receber">
+  <div class="modal">
+    <div class="modal-header">
+      <h4>Nova Conta a Receber</h4>
+      <button class="modal-close" onclick="document.getElementById('modal-conta-receber').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="form-conta-receber">
+        <div class="form-group">
+          <label class="form-label">Descrição</label>
+          <input name="descricao" class="form-control" placeholder="Descrição do recebimento">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Valor * (R$)</label>
+            <input name="valor" type="number" step="0.01" min="0.01" class="form-control" required placeholder="0,00">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Vencimento *</label>
+            <input name="data_vencimento" type="date" class="form-control" required>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="document.getElementById('modal-conta-receber').classList.remove('open')">Cancelar</button>
+      <button class="btn btn-primary" onclick="document.getElementById('form-conta-receber').requestSubmit()">💾 Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Inicializa datas do fluxo de caixa
+document.getElementById('fluxo-data-inicio').value = firstDayOfMonthISO ? firstDayOfMonthISO() : new Date().toISOString().slice(0,10);
+document.getElementById('fluxo-data-fim').value = todayISO ? todayISO() : new Date().toISOString().slice(0,10);
+window.initFinanceiro = initFinanceiro;
+initFinanceiro();
+</script>

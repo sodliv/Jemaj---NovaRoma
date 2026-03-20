@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaRoma ERP</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">N</div>
+      <div>
+        <div class="logo-text">NovaRoma ERP</div>
+        <div class="logo-sub">v1.0.0</div>
+      </div>
+    </div>
+
+    <div class="sidebar-nav">
+      <!-- Início -->
+      <a class="nav-item" data-page="inicio" onclick="loadPage('inicio')">
+        <span class="nav-icon">🏠</span> Início
+      </a>
+      <!-- Painel -->
+      <a class="nav-item" data-page="dashboard" onclick="loadPage('dashboard')">
+        <span class="nav-icon">📊</span> Painel
+      </a>
+      <!-- Cadastro -->
+      <a class="nav-item" data-page="clientes" onclick="loadPage('clientes')">
+        <span class="nav-icon">👥</span> Cadastro
+      </a>
+      <!-- Estoque (placeholder) -->
+      <a class="nav-item" onclick="showNotification('Módulo Estoque em breve!','info')">
+        <span class="nav-icon">📦</span> Estoque
+      </a>
+
+      <!-- Comercial -->
+      <div class="nav-item" onclick="toggleSubmenu('sub-comercial')">
+        <span class="nav-icon">🛒</span> Comercial
+        <span class="nav-arrow">▶</span>
+      </div>
+      <div class="nav-submenu" id="sub-comercial">
+        <a class="nav-item" data-page="vendas" onclick="loadPage('vendas')">
+          <span class="nav-icon">📋</span> Tipos de Venda
+        </a>
+        <a class="nav-item" data-page="vendas" onclick="loadPage('vendas')">
+          <span class="nav-icon">📝</span> Vendas
+        </a>
+      </div>
+
+      <!-- Logística -->
+      <a class="nav-item" onclick="showNotification('Módulo Logística em breve!','info')">
+        <span class="nav-icon">🚚</span> Logística
+      </a>
+
+      <!-- Financeiro -->
+      <div class="nav-item" onclick="toggleSubmenu('sub-financeiro')">
+        <span class="nav-icon">💰</span> Financeiro
+        <span class="nav-arrow">▶</span>
+      </div>
+      <div class="nav-submenu" id="sub-financeiro">
+        <a class="nav-item" data-page="financeiro" onclick="loadPage('financeiro')">
+          <span class="nav-icon">🏦</span> Banco
+        </a>
+        <a class="nav-item" data-page="financeiro" onclick="loadPage('financeiro')">
+          <span class="nav-icon">🏷️</span> Categoria
+        </a>
+        <a class="nav-item" data-page="financeiro" onclick="loadPage('financeiro')">
+          <span class="nav-icon">📁</span> Centro de Custo
+        </a>
+        <a class="nav-item" data-page="financeiro" onclick="loadPage('financeiro')">
+          <span class="nav-icon">💳</span> Forma Pagamento
+        </a>
+        <a class="nav-item" data-page="financeiro" onclick="loadPage('financeiro')">
+          <span class="nav-icon">📤</span> Pagamento
+        </a>
+        <a class="nav-item" data-page="financeiro" onclick="loadPage('financeiro')">
+          <span class="nav-icon">🧾</span> Pagamento PDV
+        </a>
+        <a class="nav-item" data-page="financeiro" onclick="loadPage('financeiro')">
+          <span class="nav-icon">💵</span> Sistema
+        </a>
+      </div>
+
+      <!-- Compra -->
+      <a class="nav-item" onclick="showNotification('Módulo Compra em breve!','info')">
+        <span class="nav-icon">🛍️</span> Compra
+      </a>
+
+      <!-- Fiscal -->
+      <div class="nav-item" onclick="toggleSubmenu('sub-fiscal')">
+        <span class="nav-icon">📄</span> Fiscal
+        <span class="nav-arrow">▶</span>
+      </div>
+      <div class="nav-submenu" id="sub-fiscal">
+        <a class="nav-item" data-page="fiscal" onclick="loadPage('fiscal')">
+          <span class="nav-icon">📋</span> NF-e
+        </a>
+        <a class="nav-item" data-page="fiscal" onclick="loadPage('fiscal')">
+          <span class="nav-icon">🚛</span> MDF-e
+        </a>
+        <a class="nav-item" data-page="fiscal" onclick="loadPage('fiscal')">
+          <span class="nav-icon">📊</span> Naturezas de Operação
+        </a>
+      </div>
+
+      <!-- Relatório -->
+      <a class="nav-item" data-page="relatorios" onclick="loadPage('relatorios')">
+        <span class="nav-icon">📈</span> Relatório
+      </a>
+
+      <!-- Configuração -->
+      <a class="nav-item" onclick="showNotification('Módulo Configuração em breve!','info')">
+        <span class="nav-icon">⚙️</span> Configuração
+      </a>
+
+      <!-- Sair -->
+      <a class="nav-item" onclick="showNotification('Sessão encerrada!','info')" style="margin-top:auto">
+        <span class="nav-icon">🚪</span> Sair
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      NovaRoma ERP &copy; 2024
+    </div>
+  </nav>
+
+  <!-- ÁREA PRINCIPAL -->
+  <div class="main-wrapper" id="main-wrapper">
+    <!-- Header -->
+    <header class="header">
+      <button class="btn-toggle-sidebar" onclick="toggleSidebar()" title="Toggle Menu">☰</button>
+      <span class="header-title" id="page-title">Painel</span>
+      <span class="header-user">👤 Admin</span>
+    </header>
+
+    <!-- Conteúdo dinâmico -->
+    <main class="main-content" id="main-content">
+      <div class="loader"><div class="spinner"></div></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      NovaRoma ERP v1.0.0 — Sistema de Gestão Empresarial
+    </footer>
+  </div>
+
+  <!-- Container de Notificações -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/clientes.js"></script>
+  <script src="/static/js/vendas.js"></script>
+  <script src="/static/js/financeiro.js"></script>
+  <script src="/static/js/fiscal.js"></script>
+  <script src="/static/js/relatorios.js"></script>
+</body>
+</html>
