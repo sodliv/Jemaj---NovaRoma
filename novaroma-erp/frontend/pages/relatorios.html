@@ -1,0 +1,128 @@
+<div id="relatorios-page">
+  <!-- Filtros de período -->
+  <div class="card" style="margin-bottom:16px">
+    <div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Data início</label>
+        <input type="date" id="relatorio-data-inicio" class="form-control" style="width:160px">
+      </div>
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Data fim</label>
+        <input type="date" id="relatorio-data-fim" class="form-control" style="width:160px">
+      </div>
+      <button class="btn btn-primary" id="btn-filtrar-relatorio">🔍 Gerar Relatório</button>
+      <div style="margin-left:auto;display:flex;gap:8px">
+        <button class="btn btn-excel" id="btn-exportar-planilha-rel">📊 PLANILHA</button>
+        <button class="btn btn-csv" id="btn-exportar-csv-rel">📄 CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI Cards de Vendas -->
+  <div class="kpi-grid" style="margin-bottom:20px">
+    <div class="kpi-card">
+      <div class="kpi-label">Faturamento Total</div>
+      <div class="kpi-value" id="kpi-faturamento">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Quantidade de Vendas</div>
+      <div class="kpi-value" id="kpi-qtd-vendas">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Ticket Médio</div>
+      <div class="kpi-value" id="kpi-ticket">—</div>
+    </div>
+  </div>
+
+  <!-- KPI Cards de Financeiro -->
+  <div class="kpi-grid" style="margin-bottom:20px">
+    <div class="kpi-card success">
+      <div class="kpi-label">Total Receitas</div>
+      <div class="kpi-value" id="kpi-receitas">—</div>
+    </div>
+    <div class="kpi-card danger">
+      <div class="kpi-label">Total Despesas</div>
+      <div class="kpi-value" id="kpi-despesas">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Lucro Bruto</div>
+      <div class="kpi-value" id="kpi-lucro">—</div>
+    </div>
+  </div>
+
+  <!-- Tabelas de relatórios -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px">
+    <!-- Relatório de Vendas -->
+    <div class="card">
+      <div class="card-header">
+        <h3>🛒 Relatório de Vendas</h3>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Nº</th>
+              <th>Data</th>
+              <th>Tipo</th>
+              <th>Valor</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="rel-vendas-tbody">
+            <tr><td colspan="5" class="table-empty">Aguardando filtro...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Relatório Financeiro -->
+    <div class="card">
+      <div class="card-header">
+        <h3>💰 Lançamentos Financeiros</h3>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Descrição</th>
+              <th>Valor</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody id="rel-financeiro-tbody">
+            <tr><td colspan="4" class="table-empty">Aguardando filtro...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ranking de Clientes -->
+  <div class="card">
+    <div class="card-header">
+      <h3>🏆 Ranking de Clientes por Faturamento</h3>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Posição</th>
+            <th>Cliente</th>
+            <th>CPF / CNPJ</th>
+            <th>Total de Vendas</th>
+            <th>Faturamento Total</th>
+          </tr>
+        </thead>
+        <tbody id="rel-clientes-tbody">
+          <tr><td colspan="5" class="table-empty">Carregando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+window.initRelatorios = initRelatorios;
+initRelatorios();
+</script>

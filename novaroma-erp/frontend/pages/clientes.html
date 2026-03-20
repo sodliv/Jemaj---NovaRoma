@@ -1,0 +1,152 @@
+<div id="clientes-page">
+  <!-- Barra de ferramentas -->
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <button class="btn btn-primary" id="btn-novo-cliente">➕ Novo Cliente</button>
+      <input type="text" class="search-input" id="input-busca-cliente" placeholder="🔍 Buscar por nome, CPF/CNPJ...">
+      <select class="form-control" id="select-status-cliente" style="width:auto">
+        <option value="">Todos os status</option>
+        <option value="ativo">Ativo</option>
+        <option value="inativo">Inativo</option>
+        <option value="bloqueado">Bloqueado</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Tabela de Clientes -->
+  <div class="card">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nome / Razão Social</th>
+            <th>CPF / CNPJ</th>
+            <th>Telefone</th>
+            <th>Cidade/UF</th>
+            <th>Limite Crédito</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="clientes-tbody">
+          <tr><td colspan="8" class="table-empty"><div class="loader"><div class="spinner"></div></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Novo/Editar Cliente -->
+<div class="modal-overlay" id="modal-cliente">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h4 id="modal-cliente-title">Novo Cliente</h4>
+      <button class="modal-close" onclick="fecharModalCliente()">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="form-cliente">
+        <h5 style="margin-bottom:12px;color:var(--primary)">📋 Dados Principais</h5>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Nome / Razão Social *</label>
+            <input name="nome" class="form-control" required placeholder="Nome completo ou razão social">
+          </div>
+          <div class="form-group">
+            <label class="form-label">CPF / CNPJ *</label>
+            <input name="cpf_cnpj" class="form-control" required placeholder="000.000.000-00 ou 00.000.000/0001-00">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Tipo de Pessoa</label>
+            <select name="tipo_pessoa" class="form-control">
+              <option value="J">Jurídica</option>
+              <option value="F">Física</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select name="status" class="form-control">
+              <option value="ativo">Ativo</option>
+              <option value="inativo">Inativo</option>
+              <option value="bloqueado">Bloqueado</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Limite de Crédito</label>
+            <input name="limite_credito" type="number" step="0.01" min="0" class="form-control" placeholder="0,00">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">E-mail</label>
+            <input name="email" type="email" class="form-control" placeholder="contato@empresa.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Telefone</label>
+            <input name="telefone" class="form-control" placeholder="(00) 0000-0000">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Celular</label>
+            <input name="celular" class="form-control" placeholder="(00) 00000-0000">
+          </div>
+        </div>
+
+        <h5 style="margin:16px 0 12px;color:var(--primary)">📍 Endereço</h5>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">CEP</label>
+            <input name="cep" class="form-control" placeholder="00000-000">
+          </div>
+          <div class="form-group" style="grid-column:span 2">
+            <label class="form-label">Logradouro</label>
+            <input name="logradouro" class="form-control" placeholder="Rua, Avenida...">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Número</label>
+            <input name="numero" class="form-control" placeholder="123">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Complemento</label>
+            <input name="complemento" class="form-control" placeholder="Apto, Bloco...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bairro</label>
+            <input name="bairro" class="form-control" placeholder="Bairro">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="grid-column:span 2">
+            <label class="form-label">Cidade</label>
+            <input name="cidade" class="form-control" placeholder="São Paulo">
+          </div>
+          <div class="form-group">
+            <label class="form-label">UF</label>
+            <select name="estado" class="form-control">
+              <option value="">—</option>
+              <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+              <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+              <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+              <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+              <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+              <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+              <option selected>SP</option><option>SE</option><option>TO</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="fecharModalCliente()">Cancelar</button>
+      <button class="btn btn-primary" onclick="document.getElementById('form-cliente').requestSubmit()">💾 Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+window.initClientes = initClientes;
+initClientes();
+</script>
